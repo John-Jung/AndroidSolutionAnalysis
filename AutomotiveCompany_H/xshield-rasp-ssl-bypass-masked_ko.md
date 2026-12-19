@@ -511,34 +511,3 @@ Thread.$new(Runnable.$new()).start();
 3. Magisk 앱 → 설정 → "Magisk 앱 숨기기"(매니저를 무작위 패키지명으로 재패키징) 적용 시 frida 없이도 ROOTED 가 사라지는지 [미검증].
 4. 국내 요청에 `Stamp` 헤더가 붙는지 Caido 에서 확인, 폰에서 `Process.findModuleByName('lib[XXXX]-cipher.so')` 로 로드 여부 확인.
 5. MQTT([HOST_MQTT]) 연결이 Caido 에 잡히는지 (TCP MQTT over TLS 라 HTTP 프록시를 타지 않을 수 있음) [미검증].
-
----
-
-## 부록 A. 파일 목록 (프로젝트 `libdxbase-analysis/` 및 PC `frida_new\`)
-
-| 파일 | 용도 | 결과 |
-|---|---|---|
-| `bypass_v1.js` | Java 종료 경로 차단 | 실패 (네이티브 종료) |
-| `bypass_v2.js`, `bypass_v2b.js` | 리포터 category=0 | 무효 (다른 빌드) |
-| `recon_v3.js`, `memdump.js` | 정찰, .text 덤프 | 빌드 불일치 발견 |
-| `bypass_v5.js`, `diag_v6.js`, `bypass_v7.js` | libdxbase 라이브 주소 후킹 | 즉사 → APIHOOK 확정 |
-| `survive_check.js` | 무접촉 생존 확인 | Shamiko 환경에서 self-kill 사라짐 |
-| `app_recon.js` / `2` / `3` | 알림창·클래스·윈도우 정찰 | Compose 알림창, 클래스로더 구조 |
-| `dialog_bypass_v8.js` | XShield 다이얼로그 억제 | 호출 안 됨 |
-| `verdict_hunt_v9.js` | com.xshield 전수 관찰 | 콜백 `security.b` 발견 |
-| `security_recon_v10.js` | 앱 보안 콜백 관찰 | `Scanrisk` + Magisk 패키지 원인 확정 |
-| `bypass_scanrisk_v11.js` | Scanrisk 억제 | **성공 (루팅)** |
-| `ssl_unpin_v1.js`, `ssl_bypass_v12.js` | 이름 기반 SSL 우회 | 앱 트래픽 미적용 |
-| `traffic_logger_v13.js`, `traffic_logger_v14.js` | 전 계층 트래픽 로깅 | 난독 okhttp·Cronet·WebView 확인 |
-| `webview_probe_v15.js`, `webview_probe_v15b.js` | 네이티브 connect/DNS 프로브 | Cronet 프록시 경유 + 핸드셰이크 실패 확정 |
-| `cronet_unpin_v16.js` | Cronet 검증 (기본 로더) | ClassNotFound |
-| `cronet_unpin_v17.js` | Cronet 검증 (GMS 로더) | 성공 (mapbox) |
-| `capture_v18.js` | 통합 캡처 | 대상 호스트만 [ERROR_CODE] 실패 |
-| **`capture_v19.js`** | 통합 + NSC 핀 무력화 + 예외 진단 | **전부 성공** |
-| `[PREV_DOC].md` | v12 시점 정리 | 이 문서의 전신 |
-| `notes.md` | 전체 가설/검증 로그 | |
-| `decrypted_strings.txt` | 구버전 libdxbase 복호 문자열 약 570개 | |
-| `live/libdxbase_live.so`, `live/ghidra_decomp_live_base0x100000.c` | 기기 설치본 바이너리와 디컴파일 | |
-| `apk/base.apk` | [APP_VERSION] base APK (split .so APK 는 미복사) | |
-| `tools/emu.py`, `tools/decall.py`, `tools/crc_forge.py` | 문자열 복호 에뮬, CRC 위조 | |
-| `../frida-renamed-17.31.1/` | bserver 빌드 산출물·패치·README | |

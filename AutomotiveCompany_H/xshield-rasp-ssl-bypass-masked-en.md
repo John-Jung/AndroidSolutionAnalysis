@@ -511,36 +511,3 @@ Thread.$new(Runnable.$new()).start();
 3. Whether ROOTED disappears even without frida after Magisk app → Settings → "Hide the Magisk app" (repackaging the manager under a random package name) [Unverified].
 4. Check in Caido whether domestic requests carry the `Stamp` header, and on the phone whether it is loaded with `Process.findModuleByName('lib[XXXX]-cipher.so')`.
 5. Whether the MQTT ([HOST_MQTT]) connection is captured by Caido (as TCP MQTT over TLS it may not use the HTTP proxy) [Unverified].
-
----
-
-## Appendix A. File List (project `libdxbase-analysis/` and PC `frida_new\`)
-
-| File | Purpose | Result |
-|---|---|---|
-| `bypass_v1.js` | Block Java exit paths | Failed (native termination) |
-| `bypass_v2.js`, `bypass_v2b.js` | Reporter category=0 | Ineffective (different build) |
-| `recon_v3.js`, `memdump.js` | Recon, .text dump | Found build mismatch |
-| `bypass_v5.js`, `diag_v6.js`, `bypass_v7.js` | Hook libdxbase live addresses | Instant death → APIHOOK confirmed |
-| `survive_check.js` | No-contact survival check | Self-kill gone under Shamiko |
-| `app_recon.js` / `2` / `3` | Alert/class/window recon | Compose alert, class-loader structure |
-| `dialog_bypass_v8.js` | Suppress XShield dialog | Never called |
-| `verdict_hunt_v9.js` | Observe all of com.xshield | Found callback `security.b` |
-| `security_recon_v10.js` | Observe app security callback | Confirmed `Scanrisk` + Magisk package as cause |
-| `bypass_scanrisk_v11.js` | Suppress Scanrisk | **Success (root)** |
-| `ssl_unpin_v1.js`, `ssl_bypass_v12.js` | Name-based SSL bypass | Not applied to app traffic |
-| `traffic_logger_v13.js`, `traffic_logger_v14.js` | All-layer traffic logging | Confirmed obfuscated okhttp, Cronet, WebView |
-| `webview_probe_v15.js`, `webview_probe_v15b.js` | Native connect/DNS probe | Confirmed Cronet via proxy + handshake failure |
-| `cronet_unpin_v16.js` | Cronet verification (default loader) | ClassNotFound |
-| `cronet_unpin_v17.js` | Cronet verification (GMS loader) | Success (mapbox) |
-| `capture_v18.js` | Integrated capture | Only target hosts fail with [ERROR_CODE] |
-| **`capture_v19.js`** | Integrated + NSC pin neutralization + exception diagnostics | **Full success** |
-| `[PREV_DOC].md` | Summary as of v12 | Predecessor of this document |
-| `notes.md` | Full hypothesis/verification log | |
-| `decrypted_strings.txt` | ~570 decrypted strings from the older libdxbase | |
-| `live/libdxbase_live.so`, `live/ghidra_decomp_live_base0x100000.c` | Installed binary and its decompilation | |
-| `apk/base.apk` | [APP_VERSION] base APK (split .so APK not copied) | |
-| `tools/emu.py`, `tools/decall.py`, `tools/crc_forge.py` | String-decryption emulation, CRC forging | |
-| `../frida-renamed-17.31.1/` | bserver build outputs, patches, README | |
-
-Of these, only `capture_v19.js`, `cronet_unpin_v17.js` and `bypass_scanrisk_v11.js` (masked) are included in this repository.
